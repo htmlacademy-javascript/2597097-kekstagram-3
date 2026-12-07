@@ -1,4 +1,5 @@
-import {picturesContainer} from './miniature-renderer.js';
-const rendererMiniPhoto = () => picturesContainer;
+import { getPhoto } from './generate-photo.js';
 
-rendererMiniPhoto();
+import {renderPictures} from './miniature-renderer.js';
+
+renderPictures(getPhoto);
