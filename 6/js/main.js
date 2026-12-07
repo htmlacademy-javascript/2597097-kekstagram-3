@@ -1,0 +1,1 @@
+import './miniature-renderer.js';
