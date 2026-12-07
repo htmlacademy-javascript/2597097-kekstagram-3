@@ -16,3 +16,5 @@ getPhoto.forEach(({ url, description, comments, likes }) => {
 });
 
 picturesContainer.append(templateFragment);
+
+export {picturesContainer};
