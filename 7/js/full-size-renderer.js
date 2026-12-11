@@ -1,3 +1,5 @@
+const COMMENTS_PORTION = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
@@ -8,9 +10,6 @@ const pictureCloseButton = document.querySelector('.big-picture__cancel');
 const commentsList = bigPicture.querySelector('.social__comments');
 const commentTemplate = commentsList.querySelector('.social__comment');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
-const commentsCountBlock = bigPicture.querySelector('.social__comment-count'); // переменная для скрытия счетчика комм-ев и кнопки загрузкт комм-ев
-
-const COMMENTS_PORTION = 5;
 
 let shownCommentsCount = 0;
 let currentComments = [];
@@ -37,6 +36,22 @@ const renderNextComments = (comments) => {
   }
 };
 
+// закрытие по клавише Escape
+const onDocumentKeydown = (evt) => {
+  if (evt.key === 'Escape') {
+    onCloseBigPicture();
+  }
+};
+
+// закрытие полноразмерного фото по крестику
+function onCloseBigPicture() {
+  bigPicture.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  document.removeEventListener('keydown', onDocumentKeydown);
+}
+
+pictureCloseButton.addEventListener('click', onCloseBigPicture);
+
 // функция открытия полноразмерного фото
 const openBigPicture = ({ url, likes, description, comments }) => {
   bigPictureImg.src = url;
@@ -49,38 +64,18 @@ const openBigPicture = ({ url, likes, description, comments }) => {
   currentComments = comments;
   renderNextComments(comments);
 
-  //скрываем счетчик комментариев и кнопку загрузки
-  commentsCountBlock.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
-
   // условия повяления кнопки загрузки комментариев(если длина массива с коментариями меньше
   // порции комм-ев(5), то кнопка загрузки скрыть(не нужна))
-  // if (comments.length <= COMMENTS_PORTION) {
-  //   commentsLoader.classList.add('hidden');
-  // } else {
-  //   commentsLoader.classList.remove('hidden');
-  // }
+  if (comments.length <= COMMENTS_PORTION) {
+    commentsLoader.classList.add('hidden');
+  } else {
+    commentsLoader.classList.remove('hidden');
+  }
 
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
+  document.addEventListener('keydown', onDocumentKeydown);
 };
-
-// закрытие полноразмерного фото по крестику
-const onCloseBigPicture = () => {
-  bigPicture.classList.add('hidden');
-  document.body.classList.remove('modal-open');
-};
-
-pictureCloseButton.addEventListener('click', onCloseBigPicture);
-
-// закрытие по клавише Escape
-const onDocumentKeydown = (evt) => {
-  if (evt.key === 'Escape') {
-    onCloseBigPicture();
-  }
-};
-
-document.addEventListener('keydown', onDocumentKeydown);
 
 //обработчик клика кнопки загрузки комментариев
 commentsLoader.addEventListener('click', () => {
