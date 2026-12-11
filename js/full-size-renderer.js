@@ -30,7 +30,7 @@ const renderNextComments = (comments) => {
   shownCommentsCount += portion.length;
   commentsShownCount.textContent = shownCommentsCount;
 
-  // если показаны все комментарии, то кнопку загрузки комм-ев скрыть
+  // если показаны все комментарии, то кнопку загрузки комментариев скрыть
   if (shownCommentsCount >= comments.length) {
     commentsLoader.classList.add('hidden');
   }
