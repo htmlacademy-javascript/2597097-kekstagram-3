@@ -65,12 +65,8 @@ const openBigPicture = ({ url, likes, description, comments }) => {
   renderNextComments(comments);
 
   // условия повяления кнопки загрузки комментариев(если длина массива с коментариями меньше
-  // порции комм-ев(5), то кнопка загрузки скрыть(не нужна))
-  if (comments.length <= COMMENTS_PORTION) {
-    commentsLoader.classList.add('hidden');
-  } else {
-    commentsLoader.classList.remove('hidden');
-  }
+  // порции комм-ев(5), то кнопку загрузки скрыть(не нужна))
+  commentsLoader.classList.toggle('hidden', comments.length <= COMMENTS_PORTION);
 
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
