@@ -80,7 +80,7 @@ const validateSingleHashtag = (tag) => {
 
   // Правило 4: только буквы и цифры после #
   // Регулярное выражение: ^ — начало строки, [A-Za-z0-9]+ — одна или больше букв/цифр, $ — конец строки
-  const onlyLettersAndNumbers = /^[A-Za-za-яА-ЯёЁ0-9]+$/;
+  const onlyLettersAndNumbers = /^[A-Za-z0-9а-яА-ЯёЁ]+$/u;
   if (!onlyLettersAndNumbers.test(content)) {
     return false;
   }
