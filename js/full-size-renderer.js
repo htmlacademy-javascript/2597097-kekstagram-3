@@ -1,4 +1,4 @@
-const COMMENTS_PORTION = 5;
+import {COMMENTS_PORTION} from './data.js';
 
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');

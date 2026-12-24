@@ -1,3 +1,4 @@
+// ===== Генерация фотографий (generate-photo.js) =====
 const PHOTO_DESCRIPTION = [
   'Уютный утренний кофе на подоконнике с видом на город.',
   'Собака радостно бежит по золотистому осеннему парку.',
@@ -64,6 +65,31 @@ const LAST_AVATAR = 6;
 const MIN_COMMENT_ID = 26;
 const MAX_COMMENT_ID = 1000;
 
+// ===== Рендер полного размера фото (full-size-renderer.js) =====
+const COMMENTS_PORTION = 5;
+
+// ===== Форма валидации (form-validation.js) =====
+const MAX_LENGTH_COMMENT = 140;
+const MAX_HASHTAGS = 5;
+const MAX_LENGTH_HASHTAGS = 20;
+
+// ===== Масштаб фото (scale-photo.js) =====
+const MIN_SCALE = 25;
+const MAX_SCALE = 100;
+const STEP_SCALE = 25;
+
+// ===== Эффекты фото (effects-photo.js) =====
+const MAX_RANGE = 100;
+const MIN_RANGE = 0;
+const STEP_EFFECT = 1;
+const STEP_EFFECT_DECIMALS = 0.1;
+const EFFECTS = {
+  chrome: { name: 'grayscale', min: 0, max: 1, unit: '', decimals: 1 },
+  sepia: { name: 'sepia', min: 0, max: 1, unit: '', decimals: 1 },
+  marvin: { name: 'invert', min: 0, max: 100, unit: '%', decimals: 0 },
+  phobos: { name: 'blur', min: 0, max: 3, unit: 'px', decimals: 1 },
+  heat: { name: 'brightness', min: 1, max: 3, unit: '', decimals: 1 },
+};
 
 export {
   PHOTO_DESCRIPTION,
@@ -77,5 +103,17 @@ export {
   FIRST_AVATAR,
   LAST_AVATAR,
   MIN_COMMENT_ID,
-  MAX_COMMENT_ID
+  MAX_COMMENT_ID,
+  COMMENTS_PORTION,
+  MAX_LENGTH_COMMENT,
+  MAX_HASHTAGS,
+  MAX_LENGTH_HASHTAGS,
+  MIN_SCALE,
+  MAX_SCALE,
+  STEP_SCALE,
+  MAX_RANGE,
+  MIN_RANGE,
+  STEP_EFFECT,
+  STEP_EFFECT_DECIMALS,
+  EFFECTS
 };
