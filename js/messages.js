@@ -6,7 +6,7 @@ const showMessage = (template, selector) => {
 
   const closeButton = messageOverlay.querySelector('[class$="__button"]');
 
-  // Функция закрытия: убирает блок и удяляет слушателя
+  // Функция закрытия: убирает блок и удаляет слушателя
   const closeMessage = () => {
     messageOverlay.remove();
     document.removeEventListener('keydown', onEscKeyDown);

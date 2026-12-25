@@ -1,4 +1,4 @@
-import {MAX_RANGE, MIN_RANGE, STEP_EFFECT, STEP_EFFECT_DECIMALS, EFFECTS} from './data.js';
+import { MAX_RANGE, MIN_RANGE, STEP_EFFECT, STEP_EFFECT_DECIMALS, EFFECTS } from './data.js';
 
 const imgUploadOverlay = document.querySelector('.img-upload__overlay');
 const imgUploadPreview = imgUploadOverlay.querySelector('.img-upload__preview img');
@@ -23,7 +23,7 @@ const setEffect = (effectName) => {
 
   if (effectName === 'none') {
     effectLevelFieldset.classList.add('hidden');
-    imgUploadPreview.style.filter = '';
+    imgUploadPreview.style.filter = 'none';
     return;
   }
 
@@ -57,15 +57,13 @@ sliderElement.noUiSlider.on('update', () => {
   effectLevelValue.value = value;
 });
 
-//функця сброса всех эффектов
+//функция сброса всех эффектов
 const resetEffects = () => {
   currentEffect = 'none';
-  imgUploadPreview.style.filter = '';
+  imgUploadPreview.style.filter = 'none';
   effectLevelFieldset.classList.add('hidden');
   sliderElement.noUiSlider.reset(); // вернёт начальные опции, заданные при create
 };
 
-// Чтение текущего эффекта для отправки на сервер
-const getCurrentEffect = () => currentEffect;
 
-export { resetEffects, getCurrentEffect };
+export { resetEffects };

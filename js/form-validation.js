@@ -1,5 +1,5 @@
-import { resetScale, getScale } from './scale-photo.js';
-import { resetEffects, getCurrentEffect } from './effects-photo.js';
+import { resetScale } from './scale-photo.js';
+import { resetEffects } from './effects-photo.js';
 import { MAX_LENGTH_COMMENT, MAX_HASHTAGS, MAX_LENGTH_HASHTAGS } from './data.js';
 import { showMessage } from './messages.js';
 
@@ -25,15 +25,18 @@ const pristine = new Pristine(imgUploadForm, {
   errorTextClass: 'img-upload__error'
 });
 
+
 //функция проверки длины комментария
 const checkLengthComment = (value) => value.length <= MAX_LENGTH_COMMENT;
+
 
 //создаем правило валидации на длину комм-я (включая ноль - без комментария)
 pristine.addValidator(
   commentField,
   checkLengthComment,
-  'Комментарий не может быть длиннее 140 символов'
+  `Комментарий не может быть длиннее ${MAX_LENGTH_COMMENT} символов`
 );
+
 
 //функция проверки одного тэга на соответствие
 const validateSingleHashtag = (tag) => {
@@ -41,72 +44,44 @@ const validateSingleHashtag = (tag) => {
   // Отрезаем решётку, чтобы проверить остальное
   const content = tag.slice(1);
   // Правило: должен начинаться с #, не может быть просто "#" (без букв/цифр), длина всего тега (включая #) не больше 20, только буквы и цифры после #
-  return !(!tag.startsWith('#') || content.length === 0 || tag.length > MAX_LENGTH_HASHTAGS || !/^[A-Za-z0-9а-яА-ЯёЁ]+$/u.test(content));
+  return tag.startsWith('#') && content.length > 0 && tag.length <= MAX_LENGTH_HASHTAGS && /^[A-Za-z0-9а-яА-ЯёЁ]+$/u.test(content);
 };
 
 //функции проверки всей строки поля для хэштегов
 const getTags = (value) => value.trim().split(/\s+/).filter((tag) => tag.length > 0);
-// 1. Проверка количества хэштегов
-const validateHashtagsCount = (value) => {
-  const tags = getTags(value);
-  return tags.length <= MAX_HASHTAGS;
-};
 
-// 2. Проверка формата каждого хэштега
-const validateHashtagsFormat = (value) => {
+const getHashtagError = (value) => {
   const tags = getTags(value);
 
-  for (const tag of tags) {
-    if (!validateSingleHashtag(tag)) {
-      return false;
-    }
+  //проверка на количество хештэгов
+  if (tags.length > MAX_HASHTAGS) {
+    return `Не больше ${MAX_HASHTAGS} хэштегов`;
   }
-  return true;
+
+  //проверка формата каждого хештэга
+  if (tags.some((tag) => !validateSingleHashtag(tag))) {
+    return `Хэштег должен начинаться с #, содержать только буквы и цифры, быть не длиннее ${MAX_LENGTH_HASHTAGS} символов`;
+  }
+
+  //проверка дубликатов хештэгов
+  const lowerCased = tags.map((tag) => tag.toLowerCase());
+  if (new Set(lowerCased).size !== lowerCased.length) {
+    return 'Один и тот же хэштег нельзя добавлять дважды';
+  }
+  return '';
 };
 
-// 3. Проверка на дубликаты
-const validateHashtagsDuplicates = (value) => {
-  const tags = getTags(value).map((tag) => tag.toLowerCase());
-  const seenTags = new Set();
+// если ошибок нет, то '' - значит валидно
+const validateHashtags = (value) => getHashtagError(value) === '';
 
-  for (const tag of tags) {
-    if (seenTags.has(tag)) {
-      return false;
-    }
-    seenTags.add(tag);
-  }
-  return true;
-};
+pristine.addValidator(hashtagsField, validateHashtags, getHashtagError);
 
-//создаем правила валидации для хештэгов
-pristine.addValidator(
-  hashtagsField,
-  validateHashtagsCount,
-  'Можно не более 5 хэштегов'
-);
-
-pristine.addValidator(
-  hashtagsField,
-  validateHashtagsFormat,
-  'Хэштег должен начинаться с #, содержать только буквы и цифры, длина не более 20 символов'
-);
-
-pristine.addValidator(
-  hashtagsField,
-  validateHashtagsDuplicates,
-  'Хэштеги не должны повторяться (регистр не важен)'
-);
 
 // закрытие формы по клавише Escape
 const onEditFormKeydown = (evt) => {
   if (evt.key === 'Escape') {
-    // Если открыто сообщение об ошибке — не закрываем форму
-    if (document.querySelector('.error')) {
-      return;
-    }
-
-    // Если фокус в текстовом поле — не закрываем форму
-    if (evt.target === hashtagsField || evt.target === commentField) {
+    // Если открыто сообщение об ошибке и фокус в текстовом поле — не закрываем форму
+    if (document.querySelector('.error') || evt.target === hashtagsField || evt.target === commentField) {
       return;
     }
 
@@ -115,15 +90,18 @@ const onEditFormKeydown = (evt) => {
   }
 };
 
+
 // закрытие формы по крестику
 function onCloseEditForm() {
   imgUploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEditFormKeydown);
-  imgUploadInput.value = '';
+  imgUploadForm.reset();
+  pristine.reset();
 }
 
 editFormCloseButton.addEventListener('click', onCloseEditForm);
+
 
 //функция открытия модального окна при загрузке файла
 const openImgEditForm = () => {
@@ -143,9 +121,6 @@ const openImgEditForm = () => {
 
   resetEffects(); //сброс эффектов при каждом открытии
   resetScale(); //сброс масштаба до 100%
-  hashtagsField.value = '';
-  commentField.value = '';
-  pristine.reset();
 
   imgUploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -154,9 +129,11 @@ const openImgEditForm = () => {
 
 imgUploadInput.addEventListener('change', openImgEditForm);
 
+
 //показ сообщений об успешной/неуспешной загрузке файла
 const showSuccessMessage = () => showMessage(successTemplate, '.success');
 const showErrorMessage = () => showMessage(errorTemplate, '.error');
+
 
 //действия при нажатии кнопки "отправить"
 imgUploadForm.addEventListener('submit', async (evt) => {
@@ -169,12 +146,7 @@ imgUploadForm.addEventListener('submit', async (evt) => {
   //блокировка кнопки
   submitButton.disabled = true;
 
-  const formData = new FormData();
-  formData.append('filename', imgUploadInput.files[0]);
-  formData.append('hashtags', hashtagsField.value);
-  formData.append('description', commentField.value);
-  formData.append('scale', getScale());
-  formData.append('effect', getCurrentEffect());
+  const formData = new FormData(imgUploadForm);
 
   try {
     const response = await fetch(imgUploadForm.action, {
@@ -184,7 +156,6 @@ imgUploadForm.addEventListener('submit', async (evt) => {
 
     if (response.ok) {
       onCloseEditForm();
-      resetEffects();
       showSuccessMessage();
     } else {
       showErrorMessage();

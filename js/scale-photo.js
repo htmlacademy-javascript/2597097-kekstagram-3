@@ -31,7 +31,5 @@ const resetScale = () => {
   applyScale();
 };
 
-//чтение текущего масштаба для отправки на сервер
-const getScale = () => scale;
 
-export { resetScale, getScale };
+export { resetScale };
