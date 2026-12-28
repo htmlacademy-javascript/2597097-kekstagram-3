@@ -12,7 +12,7 @@ import {
   LAST_AVATAR,
   MIN_COMMENT_ID,
   MAX_COMMENT_ID
-} from './photo-data.js';
+} from './data.js';
 
 // делает массив из комментариев рандомно  от 0 до 30шт.
 // каждый комментарий - это объект из id, автарки, самого текста и  имени пользователя

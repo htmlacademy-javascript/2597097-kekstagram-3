@@ -1,4 +1,4 @@
-const COMMENTS_PORTION = 5;
+import {COMMENTS_PORTION} from './data.js';
 
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
@@ -64,7 +64,7 @@ const openBigPicture = ({ url, likes, description, comments }) => {
   currentComments = comments;
   renderNextComments(comments);
 
-  // условия повяления кнопки загрузки комментариев(если длина массива с коментариями меньше
+  // условия появления кнопки загрузки комментариев(если длина массива с коментариями меньше
   // порции комм-ев(5), то кнопку загрузки скрыть(не нужна))
   commentsLoader.classList.toggle('hidden', comments.length <= COMMENTS_PORTION);
 
